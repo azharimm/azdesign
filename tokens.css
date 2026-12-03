@@ -165,6 +165,7 @@
   --ds-accent-gradient: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
   --ds-accent-ring: rgba(5, 150, 105, 0.22);
 }
+[data-theme="dark"] [data-brand="marksync"],
 [data-brand="marksync"][data-theme="dark"] {
   --ds-accent: #10B981;
   --ds-accent-hover: #059669;
@@ -188,6 +189,7 @@
   --ds-accent-gradient: linear-gradient(135deg, #14B8A6 0%, #0F766E 55%, #064E3B 100%);
   --ds-accent-ring: rgba(15, 118, 110, 0.22);
 }
+[data-theme="dark"] [data-brand="azvault"],
 [data-brand="azvault"][data-theme="dark"] {
   --ds-accent: #14B8A6;
   --ds-accent-hover: #0D9488;
@@ -211,6 +213,7 @@
   --ds-accent-gradient: linear-gradient(135deg, #EF4444 0%, #DC2626 55%, #B91C1C 100%);
   --ds-accent-ring: rgba(220, 38, 38, 0.22);
 }
+[data-theme="dark"] [data-brand="azpdf"],
 [data-brand="azpdf"][data-theme="dark"] {
   --ds-accent: #EF4444;
   --ds-accent-hover: #DC2626;

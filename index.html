@@ -175,6 +175,7 @@
   --ds-accent-gradient: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
   --ds-accent-ring: rgba(5, 150, 105, 0.22);
 }
+[data-theme="dark"] [data-brand="marksync"],
 [data-brand="marksync"][data-theme="dark"] {
   --ds-accent: #10B981;
   --ds-accent-hover: #059669;
@@ -198,6 +199,7 @@
   --ds-accent-gradient: linear-gradient(135deg, #14B8A6 0%, #0F766E 55%, #064E3B 100%);
   --ds-accent-ring: rgba(15, 118, 110, 0.22);
 }
+[data-theme="dark"] [data-brand="azvault"],
 [data-brand="azvault"][data-theme="dark"] {
   --ds-accent: #14B8A6;
   --ds-accent-hover: #0D9488;
@@ -221,6 +223,7 @@
   --ds-accent-gradient: linear-gradient(135deg, #EF4444 0%, #DC2626 55%, #B91C1C 100%);
   --ds-accent-ring: rgba(220, 38, 38, 0.22);
 }
+[data-theme="dark"] [data-brand="azpdf"],
 [data-brand="azpdf"][data-theme="dark"] {
   --ds-accent: #EF4444;
   --ds-accent-hover: #DC2626;
@@ -249,8 +252,6 @@ body {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  transition: background-color var(--ds-duration-base) var(--ds-ease),
-              color var(--ds-duration-base) var(--ds-ease);
 }
 
 button, input, select, textarea {
@@ -1638,6 +1639,7 @@ select.ds-input {
       color: var(--ds-ink);
     }
     .hidden { display: none !important; }
+    .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
   </style>
 </head>
 <body>
@@ -2476,12 +2478,14 @@ select.ds-input {
     customPicker.addEventListener("input", (e) => applyCustomColor(e.target.value));
 
     themeToggle.addEventListener("click", () => {
+      root.classList.add("theme-switching");
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       themeIcon.textContent = next === "dark" ? "☀" : "☾";
       themeLabel.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
       pillModeVal.textContent = next === "dark" ? "Dark" : "Light";
       updateTokenReadout();
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
     });
 
     // Category Rail Filter
