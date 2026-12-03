@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="id" data-brand="airbnb" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Az Design System — Airbnb-Inspired Multi-Brand UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/**
+ * Az Design System — Multi-Brand Airbnb-Inspired Tokens
+ * Compatible with plain CSS, Tailwind CSS v4 (@theme), and shadcn/ui variables.
+ *
+ * Usage:
+ *   <html data-brand="marksync" data-theme="light">
+ *   Brands: "airbnb" | "marksync" | "azvault" | "azpdf"
+ *   Themes: "light" | "dark"
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Typography */
+  --ds-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Neutrals — Warm Airbnb Canvas & Crisp Ink */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-bg-muted: #F0EFEA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F7F7F7;
+  --ds-surface-elevated: #FFFFFF;
+
+  --ds-ink: #222222;
+  --ds-ink-secondary: #595959;
+  --ds-ink-muted: #6A6A6A;
+  --ds-ink-subtle: #8A8A8A;
+
+  --ds-border: #EBEBEB;
+  --ds-border-strong: #DDDDDD;
+  --ds-border-focus: #222222;
+
+  /* Default Brand: Airbnb Rausch */
+  --ds-accent: #FF385C;
+  --ds-accent-hover: #E00B41;
+  --ds-accent-active: #C80A3A;
+  --ds-accent-ink: #FFFFFF;
+  --ds-accent-soft: #FFF1F3;
+  --ds-accent-soft-ink: #B40B37;
+  --ds-accent-border: #FECDD6;
+  --ds-accent-gradient: linear-gradient(135deg, #FF385C 0%, #E61E4D 50%, #D70466 100%);
+  --ds-accent-ring: rgba(255, 56, 92, 0.22);
+
+  /* Semantic Status (Shared across all brands) */
+  --ds-ok: #008A05;
+  --ds-ok-soft: #ECFDF3;
+  --ds-ok-border: #ABEFC6;
+  --ds-warn: #B45309;
+  --ds-warn-soft: #FFFBEB;
+  --ds-warn-border: #FDE68A;
+  --ds-err: #C13515;
+  --ds-err-soft: #FFF5F2;
+  --ds-err-border: #FECACA;
+  --ds-info: #0369A1;
+  --ds-info-soft: #F0F9FF;
+  --ds-info-border: #BAE6FD;
+
+  /* Geometry & Spacing */
+  --ds-radius-xs: 6px;
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-xl: 24px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation — Diffused Airbnb Shadows */
+  --ds-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ds-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  --ds-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --ds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ds-shadow-pill: 0 3px 12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  /* Motion */
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ds-duration-fast: 140ms;
+  --ds-duration-base: 220ms;
+
+  /* shadcn/ui Bridge Tokens */
+  --background: var(--ds-bg);
+  --foreground: var(--ds-ink);
+  --card: var(--ds-surface);
+  --card-foreground: var(--ds-ink);
+  --popover: var(--ds-surface-elevated);
+  --popover-foreground: var(--ds-ink);
+  --primary: var(--ds-accent);
+  --primary-foreground: var(--ds-accent-ink);
+  --secondary: var(--ds-bg-subtle);
+  --secondary-foreground: var(--ds-ink);
+  --muted: var(--ds-bg-subtle);
+  --muted-foreground: var(--ds-ink-muted);
+  --accent: var(--ds-accent-soft);
+  --accent-foreground: var(--ds-accent-soft-ink);
+  --destructive: var(--ds-err);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--ds-border);
+  --input: var(--ds-border-strong);
+  --ring: var(--ds-accent);
+  --radius: var(--ds-radius-md);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ds-bg: #111214;
+  --ds-bg-subtle: #181A1E;
+  --ds-bg-muted: #202329;
+  --ds-surface: #1A1C20;
+  --ds-surface-hover: #22252B;
+  --ds-surface-elevated: #22252B;
+
+  --ds-ink: #F5F5F7;
+  --ds-ink-secondary: #C5C7CE;
+  --ds-ink-muted: #989BA6;
+  --ds-ink-subtle: #6E727D;
+
+  --ds-border: #2A2D34;
+  --ds-border-strong: #3A3E47;
+  --ds-border-focus: #F5F5F7;
+
+  --ds-accent: #FF4D6D;
+  --ds-accent-hover: #FF385C;
+  --ds-accent-active: #E00B41;
+  --ds-accent-ink: #FFFFFF;
+  --ds-accent-soft: rgba(255, 56, 92, 0.16);
+  --ds-accent-soft-ink: #FF8DA1;
+  --ds-accent-border: rgba(255, 77, 109, 0.35);
+  --ds-accent-ring: rgba(255, 77, 109, 0.28);
+
+  --ds-ok: #34D399;
+  --ds-ok-soft: rgba(16, 185, 129, 0.14);
+  --ds-ok-border: rgba(52, 211, 153, 0.32);
+  --ds-warn: #FBBF24;
+  --ds-warn-soft: rgba(245, 158, 11, 0.14);
+  --ds-warn-border: rgba(251, 191, 36, 0.32);
+  --ds-err: #F87171;
+  --ds-err-soft: rgba(239, 68, 68, 0.16);
+  --ds-err-border: rgba(248, 113, 113, 0.35);
+  --ds-info: #38BDF8;
+  --ds-info-soft: rgba(56, 189, 248, 0.14);
+  --ds-info-border: rgba(56, 189, 248, 0.32);
+
+  --ds-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --ds-shadow-md: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --ds-shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --ds-shadow-pill: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   BRAND OVERRIDES — Swap ONLY brand accent tokens per app
+   ========================================================================== */
+
+/* 1. MarkSync.md — Collaborative Emerald */
+[data-brand="marksync"] {
+  --ds-accent: #059669;
+  --ds-accent-hover: #047857;
+  --ds-accent-active: #065F46;
+  --ds-accent-ink: #FFFFFF;
+  --ds-accent-soft: #ECFDF5;
+  --ds-accent-soft-ink: #065F46;
+  --ds-accent-border: #A7F3D0;
+  --ds-accent-gradient: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+  --ds-accent-ring: rgba(5, 150, 105, 0.22);
+}
+[data-brand="marksync"][data-theme="dark"] {
+  --ds-accent: #10B981;
+  --ds-accent-hover: #059669;
+  --ds-accent-active: #047857;
+  --ds-accent-ink: #042419;
+  --ds-accent-soft: rgba(16, 185, 129, 0.16);
+  --ds-accent-soft-ink: #6EE7B7;
+  --ds-accent-border: rgba(16, 185, 129, 0.35);
+  --ds-accent-ring: rgba(16, 185, 129, 0.28);
+}
+
+/* 2. AzVault — Precision Vault Teal */
+[data-brand="azvault"] {
+  --ds-accent: #0F766E;
+  --ds-accent-hover: #0D5E58;
+  --ds-accent-active: #115E59;
+  --ds-accent-ink: #FFFFFF;
+  --ds-accent-soft: #F0FDFA;
+  --ds-accent-soft-ink: #115E59;
+  --ds-accent-border: #99F6E4;
+  --ds-accent-gradient: linear-gradient(135deg, #14B8A6 0%, #0F766E 55%, #064E3B 100%);
+  --ds-accent-ring: rgba(15, 118, 110, 0.22);
+}
+[data-brand="azvault"][data-theme="dark"] {
+  --ds-accent: #14B8A6;
+  --ds-accent-hover: #0D9488;
+  --ds-accent-active: #0F766E;
+  --ds-accent-ink: #042422;
+  --ds-accent-soft: rgba(20, 184, 166, 0.16);
+  --ds-accent-soft-ink: #5EEAD4;
+  --ds-accent-border: rgba(20, 184, 166, 0.35);
+  --ds-accent-ring: rgba(20, 184, 166, 0.28);
+}
+
+/* 3. AzPDF — Archival Vermilion */
+[data-brand="azpdf"] {
+  --ds-accent: #DC2626;
+  --ds-accent-hover: #B91C1C;
+  --ds-accent-active: #991B1B;
+  --ds-accent-ink: #FFFFFF;
+  --ds-accent-soft: #FEF2F2;
+  --ds-accent-soft-ink: #991B1B;
+  --ds-accent-border: #FECACA;
+  --ds-accent-gradient: linear-gradient(135deg, #EF4444 0%, #DC2626 55%, #B91C1C 100%);
+  --ds-accent-ring: rgba(220, 38, 38, 0.22);
+}
+[data-brand="azpdf"][data-theme="dark"] {
+  --ds-accent: #EF4444;
+  --ds-accent-hover: #DC2626;
+  --ds-accent-active: #B91C1C;
+  --ds-accent-ink: #FFFFFF;
+  --ds-accent-soft: rgba(239, 68, 68, 0.16);
+  --ds-accent-soft-ink: #FCA5A5;
+  --ds-accent-border: rgba(239, 68, 68, 0.36);
+  --ds-accent-ring: rgba(239, 68, 68, 0.28);
+}
+
+/**
+ * Az Design System — Airbnb-Inspired Shared Component Primitives
+ * Zero hardcoded brand colors; everything consumes --ds-* tokens from tokens.css.
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ds-font-sans);
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--ds-duration-base) var(--ds-ease),
+              color var(--ds-duration-base) var(--ds-ease);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ds-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-mono {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   1. BUTTONS
+   ========================================================================== */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 100ms var(--ds-ease),
+              background-color var(--ds-duration-fast) var(--ds-ease),
+              border-color var(--ds-duration-fast) var(--ds-ease),
+              box-shadow var(--ds-duration-fast) var(--ds-ease),
+              opacity var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.ds-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ds-btn-sm { height: 34px; padding: 0 14px; font-size: 13px; }
+.ds-btn-lg { height: 48px; padding: 0 24px; font-size: 15px; border-radius: var(--ds-radius-md); }
+.ds-btn-pill { border-radius: var(--ds-radius-pill); }
+.ds-btn-icon { width: 38px; padding: 0; border-radius: var(--ds-radius-pill); }
+.ds-btn-icon.ds-btn-sm { width: 32px; height: 32px; }
+
+/* Primary Brand */
+.ds-btn-primary {
+  background: var(--ds-accent);
+  color: var(--ds-accent-ink);
+  box-shadow: var(--ds-shadow-xs);
+}
+.ds-btn-primary:hover:not(:disabled) {
+  background: var(--ds-accent-hover);
+}
+.ds-btn-primary:active:not(:disabled) {
+  background: var(--ds-accent-active);
+}
+
+/* Ink (Airbnb Dark Neutral Primary CTA) */
+.ds-btn-ink {
+  background: var(--ds-ink);
+  color: var(--ds-bg);
+}
+.ds-btn-ink:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* Secondary Outline */
+.ds-btn-outline {
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  border-color: var(--ds-border-strong);
+}
+.ds-btn-outline:hover:not(:disabled) {
+  border-color: var(--ds-ink);
+  background: var(--ds-surface-hover);
+}
+
+/* Tonal / Soft Brand */
+.ds-btn-soft {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-soft-ink);
+  border-color: var(--ds-accent-border);
+}
+.ds-btn-soft:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+/* Ghost */
+.ds-btn-ghost {
+  background: transparent;
+  color: var(--ds-ink-secondary);
+}
+.ds-btn-ghost:hover:not(:disabled) {
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink);
+}
+
+/* Destructive */
+.ds-btn-danger {
+  background: var(--ds-err);
+  color: #FFFFFF;
+}
+.ds-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+/* ==========================================================================
+   2. AIRBNB SEGMENTED SEARCH / COMMAND PILL
+   ========================================================================== */
+.ds-pill-bar {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-pill);
+  padding: 4px 6px 4px 16px;
+  box-shadow: var(--ds-shadow-pill);
+  transition: box-shadow var(--ds-duration-base) var(--ds-ease),
+              border-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-pill-bar:hover {
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-pill-segment {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 14px;
+  border-radius: var(--ds-radius-pill);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  text-align: left;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-pill-segment:hover {
+  background: var(--ds-bg-subtle);
+}
+
+.ds-pill-segment-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1.2;
+}
+
+.ds-pill-segment-value {
+  font-size: 13px;
+  color: var(--ds-ink-muted);
+  line-height: 1.3;
+}
+
+.ds-pill-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--ds-border);
+  flex-shrink: 0;
+}
+
+.ds-pill-submit {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-accent);
+  color: var(--ds-accent-ink);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease), transform 100ms var(--ds-ease);
+}
+.ds-pill-submit:hover { background: var(--ds-accent-hover); }
+.ds-pill-submit:active { transform: scale(0.95); }
+
+/* ==========================================================================
+   3. CATEGORY RAIL & TABS
+   ========================================================================== */
+.ds-category-rail {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--ds-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ds-category-rail::-webkit-scrollbar { display: none; }
+
+.ds-category-item {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px 12px;
+  border: none;
+  background: transparent;
+  color: var(--ds-ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-category-item:hover {
+  color: var(--ds-ink);
+}
+
+.ds-category-item.is-active {
+  color: var(--ds-ink);
+}
+
+.ds-category-item.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ds-accent);
+  border-radius: 2px;
+}
+
+/* Segmented Control */
+.ds-segmented {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  padding: 3px;
+  gap: 2px;
+}
+
+.ds-segmented-btn {
+  border: none;
+  background: transparent;
+  color: var(--ds-ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--ds-radius-pill);
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease),
+              color var(--ds-duration-fast) var(--ds-ease),
+              box-shadow var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-segmented-btn.is-active {
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+/* ==========================================================================
+   4. FORM INPUTS & CONTROLS
+   ========================================================================== */
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ds-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.ds-hint {
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+}
+
+.ds-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ds-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 14px;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease),
+              box-shadow var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-input:hover {
+  border-color: var(--ds-ink-muted);
+}
+
+.ds-input:focus {
+  outline: none;
+  border-color: var(--ds-border-focus);
+  box-shadow: 0 0 0 3px var(--ds-accent-ring);
+}
+
+.ds-input.is-error {
+  border-color: var(--ds-err);
+  background: var(--ds-err-soft);
+}
+
+textarea.ds-input {
+  height: auto;
+  min-height: 88px;
+  padding: 10px 14px;
+  resize: vertical;
+}
+
+/* Toggle Switch */
+.ds-switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--ds-radius-pill);
+  border: none;
+  background: var(--ds-border-strong);
+  padding: 3px;
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease);
+  flex-shrink: 0;
+}
+.ds-switch::after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-switch[aria-checked="true"] {
+  background: var(--ds-accent);
+}
+.ds-switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+
+/* ==========================================================================
+   5. CARDS, BADGES & BANNERS
+   ========================================================================== */
+.ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  padding: 20px;
+  transition: transform var(--ds-duration-base) var(--ds-ease),
+              box-shadow var(--ds-duration-base) var(--ds-ease),
+              border-color var(--ds-duration-fast) var(--ds-ease);
+}
+
+.ds-card-interactive {
+  cursor: pointer;
+}
+.ds-card-interactive:hover {
+  border-color: var(--ds-border-strong);
+  box-shadow: var(--ds-shadow-md);
+  transform: translateY(-2px);
+}
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  border: 1px solid transparent;
+}
+
+.ds-badge-neutral { background: var(--ds-bg-subtle); color: var(--ds-ink-secondary); border-color: var(--ds-border); }
+.ds-badge-accent  { background: var(--ds-accent-soft); color: var(--ds-accent-soft-ink); border-color: var(--ds-accent-border); }
+.ds-badge-ok      { background: var(--ds-ok-soft); color: var(--ds-ok); border-color: var(--ds-ok-border); }
+.ds-badge-warn    { background: var(--ds-warn-soft); color: var(--ds-warn); border-color: var(--ds-warn-border); }
+.ds-badge-err     { background: var(--ds-err-soft); color: var(--ds-err); border-color: var(--ds-err-border); }
+
+.ds-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-bg-subtle);
+  font-size: 13px;
+}
+.ds-alert-accent { background: var(--ds-accent-soft); border-color: var(--ds-accent-border); color: var(--ds-accent-soft-ink); }
+.ds-alert-warn   { background: var(--ds-warn-soft); border-color: var(--ds-warn-border); color: var(--ds-warn); }
+.ds-alert-err    { background: var(--ds-err-soft); border-color: var(--ds-err-border); color: var(--ds-err); }
+.ds-alert-ok     { background: var(--ds-ok-soft); border-color: var(--ds-ok-border); color: var(--ds-ok); }
+
+/* ==========================================================================
+   6. MODAL & TOAST
+   ========================================================================== */
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+.ds-modal {
+  width: 100%;
+  max-width: 480px;
+  background: var(--ds-surface-elevated);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-xl);
+  box-shadow: var(--ds-shadow-lg);
+  overflow: hidden;
+}
+.ds-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--ds-border);
+  font-weight: 700;
+  font-size: 16px;
+}
+.ds-modal-body {
+  padding: 22px 24px;
+}
+.ds-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--ds-border);
+  background: var(--ds-bg-subtle);
+}
+
+.ds-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-ink);
+  color: var(--ds-bg);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--ds-shadow-lg);
+  z-index: 120;
+}
+
+/* ==========================================================================
+   7. BUTTON GROUP, TOGGLE GROUP & KBD
+   ========================================================================== */
+.ds-btn-group {
+  display: inline-flex;
+  align-items: center;
+}
+.ds-btn-group .ds-btn {
+  border-radius: 0;
+  margin-left: -1px;
+}
+.ds-btn-group .ds-btn:first-child {
+  margin-left: 0;
+  border-top-left-radius: var(--ds-radius-sm);
+  border-bottom-left-radius: var(--ds-radius-sm);
+}
+.ds-btn-group .ds-btn:last-child {
+  border-top-right-radius: var(--ds-radius-sm);
+  border-bottom-right-radius: var(--ds-radius-sm);
+}
+.ds-btn-group .ds-btn:hover {
+  z-index: 1;
+}
+
+.ds-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+}
+.ds-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--ds-radius-xs);
+  background: transparent;
+  color: var(--ds-ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease),
+              color var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-toggle-btn:hover {
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink);
+}
+.ds-toggle-btn[aria-pressed="true"] {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-soft-ink);
+}
+
+.ds-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--ds-radius-xs);
+  border: 1px solid var(--ds-border-strong);
+  border-bottom-width: 2px;
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-secondary);
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   8. INPUT GROUP, INPUT OTP, CHECKBOX, RADIO, SELECT & SLIDER
+   ========================================================================== */
+.ds-input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  overflow: hidden;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease),
+              box-shadow var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-input-group:focus-within {
+  border-color: var(--ds-border-focus);
+  box-shadow: 0 0 0 3px var(--ds-accent-ring);
+}
+.ds-input-addon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  border-right: 1px solid var(--ds-border);
+  white-space: nowrap;
+}
+.ds-input-addon-end {
+  border-right: none;
+  border-left: 1px solid var(--ds-border);
+}
+.ds-input-group input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: none;
+  background: transparent;
+  padding: 0 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.ds-otp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ds-otp-input {
+  width: 42px;
+  height: 48px;
+  text-align: center;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  font-family: var(--ds-font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease),
+              box-shadow var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-otp-input:focus {
+  outline: none;
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 3px var(--ds-accent-ring);
+}
+
+.ds-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+}
+.ds-checkbox,
+.ds-radio {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease),
+              border-color var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-checkbox { border-radius: 5px; }
+.ds-radio { border-radius: 50%; }
+.ds-checkbox:checked,
+.ds-radio:checked {
+  border-color: var(--ds-accent);
+  background: var(--ds-accent);
+}
+.ds-checkbox:checked::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--ds-accent-ink);
+  border-bottom: 2px solid var(--ds-accent-ink);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+.ds-radio:checked::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ds-accent-ink);
+}
+
+.ds-radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  cursor: pointer;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease),
+              background-color var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-radio-card:hover {
+  border-color: var(--ds-border-strong);
+}
+.ds-radio-card:has(input:checked) {
+  border-color: var(--ds-accent);
+  background: var(--ds-accent-soft);
+}
+
+select.ds-input {
+  appearance: none;
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ds-ink-muted) 50%),
+                    linear-gradient(135deg, var(--ds-ink-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.ds-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-border-strong);
+  outline: none;
+  cursor: pointer;
+}
+.ds-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ds-surface);
+  border: 2px solid var(--ds-accent);
+  box-shadow: var(--ds-shadow-sm);
+  cursor: pointer;
+  transition: transform 100ms ease;
+}
+.ds-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   9. ACCORDION, BREADCRUMB, SEPARATOR, SIDEBAR ITEM & PAGINATION
+   ========================================================================== */
+.ds-accordion {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  overflow: hidden;
+}
+.ds-accordion-item + .ds-accordion-item {
+  border-top: 1px solid var(--ds-border);
+}
+.ds-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.ds-accordion-trigger:hover {
+  background: var(--ds-bg-subtle);
+}
+.ds-accordion-chevron {
+  transition: transform 180ms var(--ds-ease);
+  color: var(--ds-ink-muted);
+}
+.ds-accordion-item.is-open .ds-accordion-chevron {
+  transform: rotate(180deg);
+}
+.ds-accordion-panel {
+  display: none;
+  padding: 0 18px 16px;
+  font-size: 13px;
+  color: var(--ds-ink-secondary);
+}
+.ds-accordion-item.is-open .ds-accordion-panel {
+  display: block;
+}
+
+.ds-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ds-ink-muted);
+}
+.ds-breadcrumb a {
+  color: var(--ds-ink-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.ds-breadcrumb a:hover {
+  color: var(--ds-ink);
+  text-decoration: underline;
+}
+.ds-breadcrumb-current {
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+
+.ds-separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--ds-ink-muted);
+  font-size: 12px;
+}
+.ds-separator::before,
+.ds-separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ds-border);
+}
+.ds-separator:empty {
+  gap: 0;
+}
+.ds-separator:empty::after {
+  display: none;
+}
+
+.ds-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ds-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--ds-radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--ds-ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease),
+              color var(--ds-duration-fast) var(--ds-ease);
+}
+.ds-nav-item:hover {
+  background: var(--ds-bg-subtle);
+  color: var(--ds-ink);
+}
+.ds-nav-item.is-active {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-soft-ink);
+}
+
+.ds-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ds-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ds-page-btn:hover {
+  background: var(--ds-bg-subtle);
+}
+.ds-page-btn.is-active {
+  background: var(--ds-ink);
+  color: var(--ds-bg);
+}
+
+/* ==========================================================================
+   10. OVERLAYS: DROPDOWN MENU, POPOVER, TOOLTIP, COMMAND & SHEET
+   ========================================================================== */
+.ds-popover-wrap {
+  position: relative;
+  display: inline-block;
+}
+.ds-menu,
+.ds-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  background: var(--ds-surface-elevated);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+  padding: 6px;
+  z-index: 80;
+}
+.ds-popover {
+  padding: 16px;
+  min-width: 270px;
+}
+.ds-menu-label {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ds-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ds-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--ds-radius-sm);
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.ds-menu-item:hover {
+  background: var(--ds-bg-subtle);
+}
+.ds-menu-item.is-danger {
+  color: var(--ds-err);
+}
+.ds-menu-sep {
+  height: 1px;
+  background: var(--ds-border);
+  margin: 5px 4px;
+}
+
+.ds-tooltip-trigger {
+  position: relative;
+  display: inline-flex;
+}
+.ds-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 10px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-ink);
+  color: var(--ds-bg);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--ds-shadow-md);
+  transition: opacity 120ms ease, transform 120ms ease;
+  z-index: 90;
+}
+.ds-tooltip-trigger:hover .ds-tooltip,
+.ds-tooltip-trigger:focus-within .ds-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ds-command {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-elevated);
+  box-shadow: var(--ds-shadow-md);
+  overflow: hidden;
+}
+.ds-command-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ds-border);
+}
+.ds-command-input-row input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  outline: none;
+}
+.ds-command-list {
+  padding: 6px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.ds-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.44);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 105;
+}
+.ds-sheet {
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background: var(--ds-surface-elevated);
+  border-left: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   11. FEEDBACK, AVATAR, PROGRESS, SKELETON, CALENDAR, TABLE & EMPTY STATE
+   ========================================================================== */
+.ds-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-soft-ink);
+  border: 2px solid var(--ds-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.ds-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+}
+.ds-avatar-stack .ds-avatar + .ds-avatar {
+  margin-left: -10px;
+}
+
+.ds-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-muted);
+  overflow: hidden;
+}
+.ds-progress-bar {
+  height: 100%;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-accent);
+  transition: width 260ms var(--ds-ease);
+}
+
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+.ds-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.2px solid var(--ds-border-strong);
+  border-top-color: var(--ds-accent);
+  animation: ds-spin 0.75s linear infinite;
+  display: inline-block;
+}
+
+@keyframes ds-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.ds-skeleton {
+  border-radius: var(--ds-radius-sm);
+  background: linear-gradient(90deg, var(--ds-bg-subtle) 25%, var(--ds-bg-muted) 50%, var(--ds-bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: ds-shimmer 1.5s infinite linear;
+}
+
+.ds-empty {
+  border: 1px dashed var(--ds-border-strong);
+  border-radius: var(--ds-radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--ds-surface);
+}
+.ds-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+  display: grid;
+  place-items: center;
+}
+
+.ds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.ds-table th {
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ds-ink-muted);
+  background: var(--ds-bg-subtle);
+  border-bottom: 1px solid var(--ds-border);
+  white-space: nowrap;
+}
+.ds-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ds-border);
+  vertical-align: middle;
+}
+.ds-table tr:last-child td {
+  border-bottom: none;
+}
+.ds-table tbody tr:hover {
+  background: var(--ds-surface-hover);
+}
+
+.ds-calendar {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  padding: 14px;
+  background: var(--ds-surface);
+  max-width: 290px;
+}
+.ds-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+}
+.ds-cal-dow {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ds-ink-muted);
+  padding: 4px 0;
+}
+.ds-cal-day {
+  height: 32px;
+  border-radius: var(--ds-radius-pill);
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ds-cal-day:hover {
+  background: var(--ds-bg-subtle);
+}
+.ds-cal-day.is-selected {
+  background: var(--ds-accent);
+  color: var(--ds-accent-ink);
+}
+.ds-cal-day.is-range {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-soft-ink);
+}
+.ds-cal-day.is-muted {
+  color: var(--ds-ink-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+    .showcase-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--ds-bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .showcase-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-logo-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ds-accent-gradient);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: var(--ds-shadow-xs);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .hero {
+      padding: 40px 0 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 0 20px; }
+    }
+    .hero h1 {
+      margin: 12px 0 10px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ds-ink-secondary);
+      font-size: 15px;
+      max-width: 56ch;
+    }
+    .section {
+      padding-top: 38px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--ds-ink-muted);
+      font-size: 13px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+    .swatch {
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-md);
+      overflow: hidden;
+      background: var(--ds-surface);
+    }
+    .swatch-color {
+      height: 64px;
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .swatch-meta {
+      padding: 10px 12px;
+    }
+    .swatch-name {
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .swatch-token {
+      font-size: 11px;
+      color: var(--ds-ink-muted);
+    }
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--ds-bg-subtle);
+      border: 1px solid var(--ds-border);
+      padding: 4px;
+      border-radius: var(--ds-radius-pill);
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ds-ink-secondary);
+      padding: 6px 12px;
+      border-radius: var(--ds-radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .brand-chip.is-active {
+      background: var(--ds-surface);
+      color: var(--ds-ink);
+      box-shadow: var(--ds-shadow-xs);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .custom-color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px 3px 6px;
+      border-radius: var(--ds-radius-pill);
+      border: 1px dashed var(--ds-border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ds-ink-secondary);
+      cursor: pointer;
+    }
+    .custom-color-pill input[type="color"] {
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+    .mini-app-frame {
+      background: var(--ds-bg);
+      color: var(--ds-ink);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--ds-shadow-sm);
+    }
+    .mini-app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--ds-border);
+      background: var(--ds-surface);
+    }
+    .mini-app-body {
+      padding: 16px;
+      background: var(--ds-bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .token-preview-pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: var(--ds-radius-md);
+      background: var(--ds-bg-subtle);
+      border: 1px solid var(--ds-border);
+      font-family: var(--ds-font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: var(--ds-ink);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="showcase-header">
+    <div class="showcase-header-inner">
+      <div class="brand-mark">
+        <div class="brand-logo-tile" aria-hidden="true">Az</div>
+        <div>
+          <div style="font-weight: 800; font-size: 15px; letter-spacing: -0.02em;">Az Design System</div>
+          <div style="font-size: 12px; color: var(--ds-ink-muted);">Airbnb-inspired • Multi-Brand Kit</div>
+        </div>
+      </div>
+
+      <!-- Live Brand Theme Switcher -->
+      <div class="brand-switcher" role="group" aria-label="Pilih tema aplikasi">
+        <button class="brand-chip is-active" data-set-brand="airbnb">
+          <span class="brand-dot" style="background:#FF385C"></span> Airbnb
+        </button>
+        <button class="brand-chip" data-set-brand="marksync">
+          <span class="brand-dot" style="background:#059669"></span> MarkSync
+        </button>
+        <button class="brand-chip" data-set-brand="azvault">
+          <span class="brand-dot" style="background:#0F766E"></span> AzVault
+        </button>
+        <button class="brand-chip" data-set-brand="azpdf">
+          <span class="brand-dot" style="background:#DC2626"></span> AzPDF
+        </button>
+        <label class="custom-color-pill" title="Coba warna aksen kustom">
+          <input type="color" id="custom-brand-color" value="#6366F1" aria-label="Pilih warna kustom" />
+          <span>Custom</span>
+        </label>
+      </div>
+
+      <div class="row-wrap">
+        <button class="ds-btn ds-btn-outline ds-btn-sm ds-btn-pill" id="theme-toggle" type="button">
+          <span id="theme-icon">☾</span> <span id="theme-label">Dark Mode</span>
+        </button>
+        <button class="ds-btn ds-btn-outline ds-btn-sm ds-btn-pill" id="open-sheet-btn" type="button">
+          Sheet Drawer
+        </button>
+        <button class="ds-btn ds-btn-primary ds-btn-sm ds-btn-pill" id="open-modal-btn" type="button">
+          Preview Modal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="ds-badge ds-badge-accent">
+          <span class="brand-dot" style="background: var(--ds-accent);"></span>
+          Active Theme: <span id="active-brand-name">Airbnb Rausch</span>
+        </span>
+        <h1>Satu sistem komponen, cukup ganti warna per aplikasi.</h1>
+        <p>
+          Dibangun dengan kehangatan dan kejelasan visual ala Airbnb — permukaan bersih, sudut membulat taktil, hierarki tipografi tegas, dan pemisahan total antara token warna brand (<code class="ds-mono">data-brand</code>) dan struktur komponen.
+        </p>
+        <div class="row-wrap" style="margin-top: 20px;">
+          <button class="ds-btn ds-btn-primary ds-btn-lg ds-btn-pill" id="copy-theme-btn" type="button">
+            Salin CSS Brand Aktif
+          </button>
+          <a href="#previews" class="ds-btn ds-btn-outline ds-btn-lg ds-btn-pill">
+            Lihat 3 App Sekaligus
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Airbnb-Style Segmented Pill Demo -->
+      <div class="ds-card" style="box-shadow: var(--ds-shadow-md);">
+        <div style="font-size: 12px; font-weight: 700; color: var(--ds-ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px;">
+          Signature Airbnb Pill Pattern
+        </div>
+        <div class="ds-pill-bar" style="width: 100%; justify-content: space-between;">
+          <button class="ds-pill-segment" type="button" onclick="showToast('Filter Workspace dibuka')">
+            <span class="ds-pill-segment-label">Produk</span>
+            <span class="ds-pill-segment-value" id="pill-product-val">Semua App</span>
+          </button>
+          <span class="ds-pill-divider"></span>
+          <button class="ds-pill-segment" type="button" onclick="showToast('Mode Tampilan dipilih')">
+            <span class="ds-pill-segment-label">Mode</span>
+            <span class="ds-pill-segment-value" id="pill-mode-val">Light</span>
+          </button>
+          <span class="ds-pill-divider"></span>
+          <button class="ds-pill-segment" type="button" onclick="showToast('Pencarian cepat ⌘K siap')">
+            <span class="ds-pill-segment-label">Cari</span>
+            <span class="ds-pill-segment-value">⌘K</span>
+          </button>
+          <button class="ds-pill-submit" type="button" aria-label="Cari" onclick="showToast('Pencarian dijalankan dengan aksen brand aktif')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 13px; color: var(--ds-ink-muted);">
+          Pola search/command pill ini bisa langsung dipakai ulang sebagai search bar MarkSync, quick-unlock/command bar AzVault, atau filter dokumen AzPDF.
+        </p>
+      </div>
+    </section>
+
+    <!-- Airbnb Category Icon Rail -->
+    <nav class="ds-category-rail" aria-label="Kategori showcase">
+      <button class="ds-category-item is-active" data-filter="all" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Semua
+      </button>
+      <button class="ds-category-item" data-filter="foundations" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/></svg>
+        Warna & Tipografi
+      </button>
+      <button class="ds-category-item" data-filter="components" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        Komponen Inti
+      </button>
+      <button class="ds-category-item" data-filter="previews" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/></svg>
+        Adaptasi 3 App
+      </button>
+      <button class="ds-category-item" data-filter="tokens" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Token & Integrasi
+      </button>
+    </nav>
+
+    <!-- 1. FOUNDATIONS -->
+    <section class="section" data-section="foundations">
+      <div class="section-head">
+        <div>
+          <h2>1. Foundations — Warna, Tipografi & Geometri</h2>
+          <p>Hanya 6 token brand (<code class="ds-mono">--ds-accent*</code>) yang berubah per produk; seluruh netral, radius, dan bayangan tetap konsisten.</p>
+        </div>
+      </div>
+
+      <div class="grid-4" id="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--ds-accent);"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Brand Accent</div>
+            <div class="swatch-token ds-mono">--ds-accent <span data-token-hex="--ds-accent"></span></div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--ds-accent-hover);"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Accent Hover</div>
+            <div class="swatch-token ds-mono">--ds-accent-hover <span data-token-hex="--ds-accent-hover"></span></div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--ds-accent-soft);"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Accent Soft Tint</div>
+            <div class="swatch-token ds-mono">--ds-accent-soft</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--ds-bg-subtle);"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Canvas Subtle</div>
+            <div class="swatch-token ds-mono">--ds-bg-subtle <span data-token-hex="--ds-bg-subtle"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="ds-card">
+          <div style="font-size: 12px; font-weight: 700; color: var(--ds-ink-muted); margin-bottom: 12px;">HIERARKI TIPOGRAFI</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.025em;">Display Heading • Plus Jakarta Sans</div>
+            <div style="font-size: 18px; font-weight: 700; letter-spacing: -0.015em;">Section Title • Crisp & Friendly</div>
+            <div style="font-size: 14px; color: var(--ds-ink-secondary);">Body copy nyaman dibaca (14px / 1.5 line-height) untuk antarmuka produktivitas harian.</div>
+            <div class="ds-mono" style="font-size: 13px; color: var(--ds-ink-muted);">492 810 • SHA-256 • 1–4, 7 • 12.4 ms (JetBrains Mono Tabular)</div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div style="font-size: 12px; font-weight: 700; color: var(--ds-ink-muted); margin-bottom: 12px;">ELEVATION & RADIUS ALA AIRBNB</div>
+          <div class="row-wrap" style="gap: 14px;">
+            <div style="padding: 14px 16px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: var(--ds-surface);">Radius SM (8px)</div>
+            <div style="padding: 14px 16px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm);">MD + Shadow SM</div>
+            <div style="padding: 14px 18px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); box-shadow: var(--ds-shadow-md);">LG + Shadow MD</div>
+            <div style="padding: 12px 20px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-pill); background: var(--ds-surface); box-shadow: var(--ds-shadow-pill);">Pill Shadow</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPONENTS (SHADCN/UI CATALOG) -->
+    <section class="section" data-section="components">
+      <div class="section-head">
+        <div>
+          <h2>2. Komponen Inti Bersama (shadcn/ui Catalog)</h2>
+          <p>Seluruh komponen Form, Layout, Overlay, Feedback, dan Data Table memakai kelas yang sama dan otomatis mengikuti brand aktif.</p>
+        </div>
+      </div>
+
+      <!-- 2A. FORM & INPUT -->
+      <div style="font-size: 12px; font-weight: 700; color: var(--ds-ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+        A. Form, Input & Actions
+      </div>
+      <div class="grid-2" style="margin-bottom: 22px;">
+        <!-- Buttons, Button Group & Toggle Group -->
+        <div class="ds-card">
+          <div style="font-weight: 700; margin-bottom: 12px;">Button, Button Group, Toggle Group & Kbd</div>
+          <div class="row-wrap" style="margin-bottom: 12px;">
+            <button class="ds-btn ds-btn-primary ds-btn-pill" type="button" onclick="showToast('Aksi utama diklik')">Primary Pill</button>
+            <button class="ds-btn ds-btn-ink" type="button">Ink CTA</button>
+            <button class="ds-btn ds-btn-outline" type="button">Outline</button>
+            <button class="ds-btn ds-btn-soft ds-btn-sm" type="button">Soft</button>
+            <button class="ds-btn ds-btn-ghost ds-btn-sm" type="button">Ghost</button>
+            <button class="ds-btn ds-btn-danger ds-btn-sm" type="button" id="open-alert-dialog-btn">Alert Dialog</button>
+          </div>
+          <div class="row-wrap" style="justify-content: space-between; margin-top: 14px;">
+            <div class="ds-btn-group" role="group" aria-label="Button group">
+              <button class="ds-btn ds-btn-outline ds-btn-sm" type="button" onclick="showToast('Simpan lokal')">Simpan</button>
+              <button class="ds-btn ds-btn-outline ds-btn-sm" type="button" onclick="showToast('Ekspor file')">Ekspor</button>
+              <button class="ds-btn ds-btn-outline ds-btn-sm" type="button" onclick="showToast('Bagikan tautan')">Bagikan</button>
+            </div>
+            <div class="ds-toggle-group" role="group" aria-label="Format teks">
+              <button class="ds-toggle-btn" type="button" aria-pressed="true" data-toggle-btn>B</button>
+              <button class="ds-toggle-btn" type="button" aria-pressed="false" data-toggle-btn>I</button>
+              <button class="ds-toggle-btn" type="button" aria-pressed="false" data-toggle-btn><span class="ds-mono">&lt;/&gt;</span></button>
+            </div>
+            <span class="row-wrap" style="gap: 4px;">
+              <kbd class="ds-kbd">⌘</kbd><kbd class="ds-kbd">K</kbd>
+            </span>
+          </div>
+        </div>
+
+        <!-- Input Group, Select & Textarea -->
+        <div class="ds-card">
+          <div style="font-weight: 700; margin-bottom: 12px;">Input Group, Select & Textarea</div>
+          <div style="display: grid; gap: 12px;">
+            <div class="ds-field">
+              <label class="ds-label" for="input-url">Input Group (Prefix + Copy Addon)</label>
+              <div class="ds-input-group">
+                <span class="ds-input-addon">https://</span>
+                <input id="input-url" type="text" value="marksync.id/doc/roadmap" />
+                <button class="ds-input-addon ds-input-addon-end" style="border:none; border-left:1px solid var(--ds-border); cursor:pointer;" type="button" onclick="showToast('Tautan disalin')">Salin</button>
+              </div>
+            </div>
+            <div class="grid-2" style="gap: 10px;">
+              <div class="ds-field">
+                <label class="ds-label" for="demo-select">Select / Izin Akses</label>
+                <select id="demo-select" class="ds-input">
+                  <option>Viewer (Hanya Baca)</option>
+                  <option selected>Editor (Kolaborasi)</option>
+                  <option>No Access (Privat)</option>
+                </select>
+              </div>
+              <div class="ds-field">
+                <label class="ds-label" for="demo-input">Input Standar</label>
+                <input id="demo-input" class="ds-input" type="text" value="azvault.vault" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input OTP & Slider -->
+        <div class="ds-card">
+          <div style="font-weight: 700; margin-bottom: 12px;">Input OTP (2FA) & Slider</div>
+          <div style="display: grid; gap: 16px;">
+            <div class="ds-field">
+              <span class="ds-label">Kode TOTP / Verifikasi 6-Digit</span>
+              <div class="ds-otp" id="demo-otp">
+                <input class="ds-otp-input" maxlength="1" value="4" inputmode="numeric" aria-label="Digit 1" />
+                <input class="ds-otp-input" maxlength="1" value="8" inputmode="numeric" aria-label="Digit 2" />
+                <input class="ds-otp-input" maxlength="1" value="2" inputmode="numeric" aria-label="Digit 3" />
+                <span style="color: var(--ds-ink-muted); font-weight: 700;">—</span>
+                <input class="ds-otp-input" maxlength="1" value="9" inputmode="numeric" aria-label="Digit 4" />
+                <input class="ds-otp-input" maxlength="1" value="1" inputmode="numeric" aria-label="Digit 5" />
+                <input class="ds-otp-input" maxlength="1" value="0" inputmode="numeric" aria-label="Digit 6" />
+              </div>
+            </div>
+            <div class="ds-field">
+              <div class="row-wrap" style="justify-content: space-between;">
+                <label class="ds-label" for="demo-slider">Slider (Panjang Sandi / Zoom)</label>
+                <span class="ds-badge ds-badge-accent ds-mono" id="slider-val">20 karakter</span>
+              </div>
+              <input id="demo-slider" class="ds-slider" type="range" min="8" max="64" value="20" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkbox, Radio Group Cards & Switch -->
+        <div class="ds-card">
+          <div style="font-weight: 700; margin-bottom: 12px;">Checkbox, Radio Group Cards & Switch</div>
+          <div style="display: grid; gap: 10px;">
+            <div class="grid-2" style="gap: 10px;">
+              <label class="ds-radio-card">
+                <input class="ds-radio" type="radio" name="storage-mode" checked />
+                <div>
+                  <div style="font-weight: 700; font-size: 13px;">Lokal (File .vault)</div>
+                  <div style="font-size: 12px; color: var(--ds-ink-muted);">Zero-knowledge offline</div>
+                </div>
+              </label>
+              <label class="ds-radio-card">
+                <input class="ds-radio" type="radio" name="storage-mode" />
+                <div>
+                  <div style="font-weight: 700; font-size: 13px;">Edge Sync (CRDT)</div>
+                  <div style="font-size: 12px; color: var(--ds-ink-muted);">Kolaborasi real-time</div>
+                </div>
+              </label>
+            </div>
+            <div class="row-wrap" style="justify-content: space-between; padding-top: 4px;">
+              <label class="ds-check-row">
+                <input class="ds-checkbox" type="checkbox" checked />
+                <span>Auto-clear clipboard 30d</span>
+              </label>
+              <label class="row-wrap" style="cursor: pointer; font-size: 13px; font-weight: 600;">
+                <button class="ds-switch" type="button" role="switch" aria-checked="true" id="demo-switch" aria-label="Auto-lock aktif"></button>
+                Auto-Sync
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. LAYOUT, NAVIGATION & CALENDAR -->
+      <div style="font-size: 12px; font-weight: 700; color: var(--ds-ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+        B. Navigation, Layout, Calendar & Overlays
+      </div>
+      <div class="grid-3" style="margin-bottom: 22px;">
+        <!-- Breadcrumb, Sidebar Nav & Pagination -->
+        <div class="ds-card" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="font-weight: 700;">Breadcrumb, Sidebar & Pagination</div>
+          <nav class="ds-breadcrumb" aria-label="Breadcrumb">
+            <a href="#previews">Workspace</a>
+            <span>/</span>
+            <a href="#previews">Specs</a>
+            <span>/</span>
+            <span class="ds-breadcrumb-current">DesignSystem.md</span>
+          </nav>
+          <div class="ds-separator">atau pilih kategori</div>
+          <div class="ds-nav-list">
+            <button class="ds-nav-item is-active" type="button" data-nav-demo>
+              <span>Semua Dokumen</span>
+              <span class="ds-badge ds-badge-accent ds-mono">12</span>
+            </button>
+            <button class="ds-nav-item" type="button" data-nav-demo>
+              <span>Favorit & Pin</span>
+              <span class="ds-badge ds-badge-neutral ds-mono">4</span>
+            </button>
+            <button class="ds-nav-item" type="button" data-nav-demo>
+              <span>Arsip Lokal</span>
+              <span class="ds-badge ds-badge-neutral ds-mono">8</span>
+            </button>
+          </div>
+          <div class="ds-pagination" aria-label="Pagination">
+            <button class="ds-page-btn" type="button" onclick="showToast('Halaman sebelumnya')">‹</button>
+            <button class="ds-page-btn is-active" type="button" data-page-btn>1</button>
+            <button class="ds-page-btn" type="button" data-page-btn>2</button>
+            <button class="ds-page-btn" type="button" data-page-btn>3</button>
+            <button class="ds-page-btn" type="button" onclick="showToast('Halaman berikutnya')">›</button>
+          </div>
+        </div>
+
+        <!-- Accordion & Segmented Tabs -->
+        <div class="ds-card" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="font-weight: 700;">Tabs & Accordion</div>
+          <div class="ds-segmented" role="group" aria-label="Mode editor">
+            <button class="ds-segmented-btn is-active" type="button" data-seg>Editing</button>
+            <button class="ds-segmented-btn" type="button" data-seg>Suggesting</button>
+            <button class="ds-segmented-btn" type="button" data-seg>Preview</button>
+          </div>
+          <div class="ds-accordion" id="demo-accordion">
+            <div class="ds-accordion-item is-open">
+              <button class="ds-accordion-trigger" type="button">
+                <span>Bagaimana tema warna diganti?</span>
+                <span class="ds-accordion-chevron">▾</span>
+              </button>
+              <div class="ds-accordion-panel">
+                Cukup ubah atribut <code class="ds-mono">data-brand</code> di root HTML; seluruh komponen otomatis ikut berubah.
+              </div>
+            </div>
+            <div class="ds-accordion-item">
+              <button class="ds-accordion-trigger" type="button">
+                <span>Apakah kompatibel dengan shadcn/ui?</span>
+                <span class="ds-accordion-chevron">▾</span>
+              </button>
+              <div class="ds-accordion-panel">
+                Ya, token <code class="ds-mono">--primary</code>, <code class="ds-mono">--card</code>, dan <code class="ds-mono">--border</code> sudah terpetakan langsung.
+              </div>
+            </div>
+            <div class="ds-accordion-item">
+              <button class="ds-accordion-trigger" type="button">
+                <span>Apakah mendukung Dark Mode?</span>
+                <span class="ds-accordion-chevron">▾</span>
+              </button>
+              <div class="ds-accordion-panel">
+                Semua brand memiliki token khusus untuk <code class="ds-mono">data-theme="light"</code> dan <code class="ds-mono">dark</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendar / Date Picker -->
+        <div class="ds-card">
+          <div style="font-weight: 700; margin-bottom: 12px;">Calendar / Date Picker</div>
+          <div class="ds-calendar" style="margin: 0 auto;">
+            <div class="row-wrap" style="justify-content: space-between; margin-bottom: 10px;">
+              <strong style="font-size: 13px;">Desember 2026</strong>
+              <span class="ds-badge ds-badge-accent ds-mono" id="cal-readout">Tgl 3–6</span>
+            </div>
+            <div class="ds-cal-grid">
+              <div class="ds-cal-dow">Sn</div><div class="ds-cal-dow">Sl</div><div class="ds-cal-dow">Rb</div><div class="ds-cal-dow">Km</div><div class="ds-cal-dow">Jm</div><div class="ds-cal-dow">Sb</div><div class="ds-cal-dow">Mg</div>
+              <button class="ds-cal-day is-muted" type="button">30</button>
+              <button class="ds-cal-day" type="button" data-cal-day>1</button>
+              <button class="ds-cal-day" type="button" data-cal-day>2</button>
+              <button class="ds-cal-day is-selected" type="button" data-cal-day>3</button>
+              <button class="ds-cal-day is-range" type="button" data-cal-day>4</button>
+              <button class="ds-cal-day is-range" type="button" data-cal-day>5</button>
+              <button class="ds-cal-day is-selected" type="button" data-cal-day>6</button>
+              <button class="ds-cal-day" type="button" data-cal-day>7</button>
+              <button class="ds-cal-day" type="button" data-cal-day>8</button>
+              <button class="ds-cal-day" type="button" data-cal-day>9</button>
+              <button class="ds-cal-day" type="button" data-cal-day>10</button>
+              <button class="ds-cal-day" type="button" data-cal-day>11</button>
+              <button class="ds-cal-day" type="button" data-cal-day>12</button>
+              <button class="ds-cal-day" type="button" data-cal-day>13</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2C. OVERLAYS, COMMAND, POPOVER, DROPDOWN & TOOLTIP -->
+      <div class="grid-2" style="margin-bottom: 22px;">
+        <!-- Dropdown Menu, Popover & Tooltip -->
+        <div class="ds-card">
+          <div style="font-weight: 700; margin-bottom: 12px;">Dropdown Menu, Popover & Tooltip</div>
+          <div class="row-wrap" style="gap: 12px; margin-bottom: 16px;">
+            <div class="ds-popover-wrap">
+              <button class="ds-btn ds-btn-outline ds-btn-sm" id="dropdown-trigger" type="button">
+                Dropdown Menu ▾
+              </button>
+              <div class="ds-menu hidden" id="demo-dropdown">
+                <div class="ds-menu-label">Aksi Dokumen</div>
+                <button class="ds-menu-item" type="button" onclick="closeMenus(); showToast('Duplikat dibuat')">
+                  <span>Duplikat</span><kbd class="ds-kbd">⌘D</kbd>
+                </button>
+                <button class="ds-menu-item" type="button" onclick="closeMenus(); showToast('Ekspor PDF siap')">
+                  <span>Ekspor PDF</span><kbd class="ds-kbd">⌘E</kbd>
+                </button>
+                <div class="ds-menu-sep"></div>
+                <button class="ds-menu-item is-danger" type="button" onclick="closeMenus(); showToast('Dipindahkan ke sampah')">
+                  <span>Hapus Permanen</span><kbd class="ds-kbd">⌫</kbd>
+                </button>
+              </div>
+            </div>
+
+            <div class="ds-popover-wrap">
+              <button class="ds-btn ds-btn-soft ds-btn-sm" id="popover-trigger" type="button">
+                Popover Info
+              </button>
+              <div class="ds-popover hidden" id="demo-popover">
+                <div style="font-weight: 700; font-size: 13px; margin-bottom: 6px;">Pengaturan Halaman</div>
+                <p style="margin: 0 0 10px; font-size: 12px; color: var(--ds-ink-muted);">
+                  Atur batas margin dan ukuran kertas ekspor tanpa memotong konten.
+                </p>
+                <button class="ds-btn ds-btn-primary ds-btn-sm ds-btn-pill" type="button" onclick="closeMenus(); showToast('Pengaturan disimpan')">Terapkan</button>
+              </div>
+            </div>
+
+            <span class="ds-tooltip-trigger">
+              <button class="ds-btn ds-btn-ghost ds-btn-sm" type="button">Hover Tooltip</button>
+              <span class="ds-tooltip">Tersimpan otomatis ke disk lokal</span>
+            </span>
+          </div>
+
+          <!-- Avatar Stack, Progress, Spinner & Skeleton -->
+          <div style="font-weight: 700; margin: 16px 0 10px;">Avatar Stack, Progress, Spinner & Skeleton</div>
+          <div class="row-wrap" style="justify-content: space-between; margin-bottom: 12px;">
+            <div class="ds-avatar-stack" aria-label="Kolaborator aktif">
+              <span class="ds-avatar">AZ</span>
+              <span class="ds-avatar" style="background: var(--ds-ok-soft); color: var(--ds-ok);">SV</span>
+              <span class="ds-avatar" style="background: var(--ds-warn-soft); color: var(--ds-warn);">RH</span>
+              <span class="ds-avatar" style="background: var(--ds-bg-subtle); color: var(--ds-ink-muted);">+3</span>
+            </div>
+            <div class="row-wrap">
+              <span class="ds-spinner" aria-hidden="true"></span>
+              <span style="font-size: 12px; color: var(--ds-ink-muted); font-weight: 600;">Menyinkronkan CRDT...</span>
+            </div>
+          </div>
+          <div class="ds-progress" style="margin-bottom: 12px;">
+            <div class="ds-progress-bar" style="width: 68%;"></div>
+          </div>
+          <div style="display: grid; gap: 8px;">
+            <div class="ds-skeleton" style="height: 14px; width: 65%;"></div>
+            <div class="ds-skeleton" style="height: 12px; width: 90%;"></div>
+          </div>
+        </div>
+
+        <!-- Command Palette (cmdk) -->
+        <div class="ds-card">
+          <div style="font-weight: 700; margin-bottom: 12px;">Command Palette (<code class="ds-mono">cmdk</code>)</div>
+          <div class="ds-command">
+            <div class="ds-command-input-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="cmd-filter-input" type="text" placeholder="Ketik perintah (mis. pdf, sandi, tema)..." />
+              <kbd class="ds-kbd">Esc</kbd>
+            </div>
+            <div class="ds-command-list" id="cmd-list">
+              <div class="ds-menu-label">Aksi Cepat</div>
+              <button class="ds-menu-item" type="button" data-cmd-item="buat dokumen markdown marksync" onclick="setBrand('marksync'); showToast('Beralih ke MarkSync')">
+                <span>Buat Dokumen Markdown Baru</span><kbd class="ds-kbd">⌘N</kbd>
+              </button>
+              <button class="ds-menu-item" type="button" data-cmd-item="buka brankas password azvault 2fa" onclick="setBrand('azvault'); showToast('Beralih ke AzVault')">
+                <span>Buka Brankas & Salin 2FA</span><kbd class="ds-kbd">⌘L</kbd>
+              </button>
+              <button class="ds-menu-item" type="button" data-cmd-item="gabung halaman pdf azpdf ekspor" onclick="setBrand('azpdf'); showToast('Beralih ke AzPDF')">
+                <span>Gabung & Ekspor PDF</span><kbd class="ds-kbd">⌘E</kbd>
+              </button>
+              <button class="ds-menu-item" type="button" data-cmd-item="ganti tema gelap terang dark light" onclick="themeToggle.click()">
+                <span>Toggle Light / Dark Mode</span><kbd class="ds-kbd">⌘J</kbd>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D. DATA TABLE, ALERTS & EMPTY STATE -->
+      <div class="grid-2">
+        <!-- Data Table -->
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th><input class="ds-checkbox" type="checkbox" aria-label="Pilih semua" /></th>
+                <th>Item / File</th>
+                <th>Status</th>
+                <th style="text-align:right;">Ukuran</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input class="ds-checkbox" type="checkbox" checked aria-label="Pilih baris 1" /></td>
+                <td><strong>PRD_MarkSync.md</strong></td>
+                <td><span class="ds-badge ds-badge-ok">Synced</span></td>
+                <td class="ds-mono" style="text-align:right;">18 KB</td>
+              </tr>
+              <tr>
+                <td><input class="ds-checkbox" type="checkbox" aria-label="Pilih baris 2" /></td>
+                <td><strong>azvault.vault</strong></td>
+                <td><span class="ds-badge ds-badge-accent">Lokal</span></td>
+                <td class="ds-mono" style="text-align:right;">142 KB</td>
+              </tr>
+              <tr>
+                <td><input class="ds-checkbox" type="checkbox" aria-label="Pilih baris 3" /></td>
+                <td><strong>Kontrak_2026.pdf</strong></td>
+                <td><span class="ds-badge ds-badge-warn">Terkunci</span></td>
+                <td class="ds-mono" style="text-align:right;">4.2 MB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Alerts & Empty State -->
+        <div style="display: grid; gap: 12px;">
+          <div class="ds-alert ds-alert-accent">
+            <strong>Info Brand:</strong> Semua komponen shadcn/ui di atas tidak punya kode hex hardcoded.
+          </div>
+          <div class="ds-empty">
+            <div class="ds-empty-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;">Belum ada item di folder ini</div>
+            <p style="margin: 0 0 14px; font-size: 13px; color: var(--ds-ink-muted);">
+              Empty state menjelaskan langkah berikutnya dengan satu aksi utama yang jelas.
+            </p>
+            <button class="ds-btn ds-btn-primary ds-btn-sm ds-btn-pill" type="button" onclick="showToast('Membuat item pertama')">+ Buat Item Baru</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SIDE-BY-SIDE 3 APPS -->
+    <section class="section" id="previews" data-section="previews">
+      <div class="section-head">
+        <div>
+          <h2>3. Satu Komponen, 3 Aplikasi Nyata</h2>
+          <p>Ketiga preview di bawah memakai HTML & CSS komponen yang identik — pembedanya hanya atribut <code class="ds-mono">data-brand</code>.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- MarkSync -->
+        <div class="mini-app-frame" data-brand="marksync">
+          <div class="mini-app-topbar">
+            <div style="display:flex; align-items:center; gap:8px; font-weight:800;">
+              <span class="brand-dot" style="background: var(--ds-accent); width:12px; height:12px;"></span>
+              MarkSync.md
+            </div>
+            <span class="ds-badge ds-badge-accent">Live Sync</span>
+          </div>
+          <div class="mini-app-body">
+            <div class="ds-card" style="padding: 14px;">
+              <div style="font-weight: 700; margin-bottom: 4px;">SPEC_Architecture.md</div>
+              <div style="font-size: 12px; color: var(--ds-ink-muted); margin-bottom: 12px;">3 kolaborator aktif • Suggesting Mode</div>
+              <div class="row-wrap">
+                <button class="ds-btn ds-btn-primary ds-btn-sm ds-btn-pill" type="button" onclick="setBrand('marksync')">Share Link</button>
+                <button class="ds-btn ds-btn-soft ds-btn-sm" type="button">2 Saran</button>
+              </div>
+            </div>
+            <div class="ds-alert ds-alert-accent" style="padding: 10px 12px; font-size: 12px;">
+              CRDT terhubung • 14 ms edge latency
+            </div>
+          </div>
+        </div>
+
+        <!-- AzVault -->
+        <div class="mini-app-frame" data-brand="azvault">
+          <div class="mini-app-topbar">
+            <div style="display:flex; align-items:center; gap:8px; font-weight:800;">
+              <span class="brand-dot" style="background: var(--ds-accent); width:12px; height:12px;"></span>
+              AzVault
+            </div>
+            <span class="ds-badge ds-badge-accent ds-mono">azvault.vault</span>
+          </div>
+          <div class="mini-app-body">
+            <div class="ds-card" style="padding: 14px;">
+              <div style="font-weight: 700; margin-bottom: 4px;">GitHub Personal</div>
+              <div class="ds-mono" style="font-size: 20px; font-weight: 700; color: var(--ds-accent); margin: 6px 0 10px;">482 910 <span style="font-size: 12px; color: var(--ds-ink-muted); font-weight: 500;">• 18s</span></div>
+              <div class="row-wrap">
+                <button class="ds-btn ds-btn-primary ds-btn-sm ds-btn-pill" type="button" onclick="setBrand('azvault')">Salin 2FA</button>
+                <button class="ds-btn ds-btn-outline ds-btn-sm" type="button">Salin Sandi</button>
+              </div>
+            </div>
+            <div class="ds-alert ds-alert-accent" style="padding: 10px 12px; font-size: 12px;">
+              Argon2id + XChaCha20-Poly1305 lokal
+            </div>
+          </div>
+        </div>
+
+        <!-- AzPDF -->
+        <div class="mini-app-frame" data-brand="azpdf">
+          <div class="mini-app-topbar">
+            <div style="display:flex; align-items:center; gap:8px; font-weight:800;">
+              <span class="brand-dot" style="background: var(--ds-accent); width:12px; height:12px;"></span>
+              AzPDF
+            </div>
+            <span class="ds-badge ds-badge-accent">Siap Offline</span>
+          </div>
+          <div class="mini-app-body">
+            <div class="ds-card" style="padding: 14px;">
+              <div style="font-weight: 700; margin-bottom: 4px;">3 file • 12 halaman</div>
+              <div style="font-size: 12px; color: var(--ds-ink-muted); margin-bottom: 12px;">Rentang aktif: <span class="ds-mono">1-4, 7</span></div>
+              <div class="row-wrap">
+                <button class="ds-btn ds-btn-primary ds-btn-sm ds-btn-pill" type="button" onclick="setBrand('azpdf')">Ekspor PDF</button>
+                <button class="ds-btn ds-btn-outline ds-btn-sm" type="button">Putar +90°</button>
+              </div>
+            </div>
+            <div class="ds-alert ds-alert-accent" style="padding: 10px 12px; font-size: 12px;">
+              Diproses 100% di perangkat Anda
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOKENS & CODE -->
+    <section class="section" data-section="tokens">
+      <div class="section-head">
+        <div>
+          <h2>4. Cara Pakai di Proyek Baru (Tailwind v4 / shadcn/ui)</h2>
+          <p>Cukup import <code class="ds-mono">tokens.css</code> lalu set <code class="ds-mono">data-brand="..."</code> di tag <code class="ds-mono">&lt;html&gt;</code>.</p>
+        </div>
+      </div>
+      <pre class="token-preview-pre" id="brand-css-snippet"></pre>
+    </section>
+  </main>
+
+  <!-- Modal Demo -->
+  <div class="ds-modal-backdrop hidden" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="ds-modal">
+      <div class="ds-modal-header">
+        <span id="modal-title">Konfirmasi Ekspor / Aksi</span>
+        <button class="ds-btn ds-btn-ghost ds-btn-icon ds-btn-sm" id="close-modal-btn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="ds-modal-body">
+        <p style="margin: 0 0 14px; color: var(--ds-ink-secondary);">
+          Dialog bergaya Airbnb memakai header ringkas, ruang napas lega, dan footer aksi terpisah agar pengguna langsung paham langkah berikutnya.
+        </p>
+        <div class="ds-field">
+          <label class="ds-label" for="modal-input">Nama Output</label>
+          <input id="modal-input" class="ds-input" type="text" value="dokumen-tergabung.pdf" />
+        </div>
+      </div>
+      <div class="ds-modal-footer">
+        <button class="ds-btn ds-btn-ghost" id="cancel-modal-btn" type="button">Batal</button>
+        <button class="ds-btn ds-btn-primary ds-btn-pill" id="confirm-modal-btn" type="button">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet Drawer Demo -->
+  <div class="ds-sheet-backdrop hidden" id="demo-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="ds-sheet">
+      <div class="ds-modal-header">
+        <span id="sheet-title">Panel Pengaturan (Sheet)</span>
+        <button class="ds-btn ds-btn-ghost ds-btn-icon ds-btn-sm" id="close-sheet-btn" type="button" aria-label="Tutup panel">✕</button>
+      </div>
+      <div class="ds-modal-body" style="flex:1; overflow-y:auto; display:grid; gap:14px; align-content:start;">
+        <p style="margin:0; font-size:13px; color:var(--ds-ink-secondary);">
+          Komponen <strong>Sheet</strong> cocok untuk komentar MarkSync, detail item AzVault di mobile, atau panel pengaturan ekspor AzPDF.
+        </p>
+        <div class="ds-field">
+          <label class="ds-label" for="sheet-size">Ukuran Kertas Default</label>
+          <select id="sheet-size" class="ds-input">
+            <option>A4 (210 × 297 mm)</option>
+            <option>Letter</option>
+            <option>Ikuti dimensi gambar</option>
+          </select>
+        </div>
+        <div class="ds-alert ds-alert-ok">Semua perubahan langsung tersimpan di perangkat.</div>
+      </div>
+      <div class="ds-modal-footer">
+        <button class="ds-btn ds-btn-ghost" id="cancel-sheet-btn" type="button">Tutup</button>
+        <button class="ds-btn ds-btn-primary ds-btn-pill" type="button" onclick="closeAllOverlays(); showToast('Pengaturan sheet disimpan')">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Dialog Demo -->
+  <div class="ds-modal-backdrop hidden" id="demo-alert-dialog" role="alertdialog" aria-modal="true" aria-labelledby="alert-title">
+    <div class="ds-modal" style="max-width: 420px;">
+      <div class="ds-modal-body">
+        <div id="alert-title" style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Hapus workspace sementara?</div>
+        <p style="margin: 0; font-size: 13px; color: var(--ds-ink-secondary);">
+          Ini adalah komponen <strong>Alert Dialog</strong> untuk konfirmasi aksi berisiko. Data yang dihapus tidak dapat dikembalikan.
+        </p>
+      </div>
+      <div class="ds-modal-footer">
+        <button class="ds-btn ds-btn-outline ds-btn-sm" id="cancel-alert-btn" type="button">Batal</button>
+        <button class="ds-btn ds-btn-danger ds-btn-sm" id="confirm-alert-btn" type="button">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="ds-toast hidden" id="ds-toast" role="status" aria-live="polite">
+    <span id="toast-msg">Tersalin</span>
+  </div>
+
+  <script>
+    const BRAND_LABELS = {
+      airbnb: "Airbnb Rausch",
+      marksync: "MarkSync.md (Emerald)",
+      azvault: "AzVault (Vault Teal)",
+      azpdf: "AzPDF (Archival Vermilion)",
+      custom: "Custom Brand"
+    };
+
+    const root = document.documentElement;
+    const brandButtons = document.querySelectorAll("[data-set-brand]");
+    const customPicker = document.getElementById("custom-brand-color");
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+    const activeBrandName = document.getElementById("active-brand-name");
+    const pillProductVal = document.getElementById("pill-product-val");
+    const pillModeVal = document.getElementById("pill-mode-val");
+    const snippetEl = document.getElementById("brand-css-snippet");
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function darkenHex(hex, amount = 0.14) {
+      const [r, g, b] = hexToRgb(hex).map((c) => Math.max(0, Math.round(c * (1 - amount))));
+      return `#${[r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+    }
+
+    function setBrand(brand) {
+      root.removeAttribute("style");
+      root.setAttribute("data-brand", brand);
+      brandButtons.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.setBrand === brand);
+      });
+      activeBrandName.textContent = BRAND_LABELS[brand] || brand;
+      pillProductVal.textContent = brand === "airbnb" ? "Semua App" : brand;
+      updateTokenReadout();
+    }
+
+    function applyCustomColor(hex) {
+      root.setAttribute("data-brand", "custom");
+      brandButtons.forEach((btn) => btn.classList.remove("is-active"));
+      const [r, g, b] = hexToRgb(hex);
+      const hover = darkenHex(hex, 0.14);
+      const active = darkenHex(hex, 0.24);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      const ink = luminance > 0.62 ? "#111214" : "#FFFFFF";
+      root.style.setProperty("--ds-accent", hex);
+      root.style.setProperty("--ds-accent-hover", hover);
+      root.style.setProperty("--ds-accent-active", active);
+      root.style.setProperty("--ds-accent-ink", ink);
+      root.style.setProperty("--ds-accent-soft", `rgba(${r}, ${g}, ${b}, 0.12)`);
+      root.style.setProperty("--ds-accent-soft-ink", hover);
+      root.style.setProperty("--ds-accent-border", `rgba(${r}, ${g}, ${b}, 0.34)`);
+      root.style.setProperty("--ds-accent-ring", `rgba(${r}, ${g}, ${b}, 0.24)`);
+      root.style.setProperty("--ds-accent-gradient", `linear-gradient(135deg, ${hex}, ${hover})`);
+      activeBrandName.textContent = `Custom (${hex.toUpperCase()})`;
+      pillProductVal.textContent = hex.toUpperCase();
+      updateTokenReadout();
+    }
+
+    function updateTokenReadout() {
+      const styles = getComputedStyle(root);
+      document.querySelectorAll("[data-token-hex]").forEach((el) => {
+        const val = styles.getPropertyValue(el.dataset.tokenHex).trim();
+        el.textContent = val ? `(${val})` : "";
+      });
+      const brand = root.getAttribute("data-brand") || "airbnb";
+      const accent = styles.getPropertyValue("--ds-accent").trim();
+      const hover = styles.getPropertyValue("--ds-accent-hover").trim();
+      const soft = styles.getPropertyValue("--ds-accent-soft").trim();
+      snippetEl.textContent =
+`<!-- 1. Set di HTML root aplikasi -->
+<html data-brand="${brand}" data-theme="${root.getAttribute("data-theme")}">
+
+/* 2. Atau buat preset brand baru hanya dengan 5 baris CSS */
+[data-brand="${brand}"] {
+  --ds-accent: ${accent};
+  --ds-accent-hover: ${hover};
+  --ds-accent-soft: ${soft};
+  --ds-accent-ink: ${styles.getPropertyValue("--ds-accent-ink").trim()};
+  --ds-accent-border: ${styles.getPropertyValue("--ds-accent-border").trim()};
+}`;
+    }
+
+    brandButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setBrand(btn.dataset.setBrand));
+    });
+
+    customPicker.addEventListener("input", (e) => applyCustomColor(e.target.value));
+
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeIcon.textContent = next === "dark" ? "☀" : "☾";
+      themeLabel.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      pillModeVal.textContent = next === "dark" ? "Dark" : "Light";
+      updateTokenReadout();
+    });
+
+    // Category Rail Filter
+    const catButtons = document.querySelectorAll("[data-filter]");
+    const sections = document.querySelectorAll("[data-section]");
+    catButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catButtons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const filter = btn.dataset.filter;
+        sections.forEach((sec) => {
+          sec.classList.toggle("hidden", filter !== "all" && sec.dataset.section !== filter);
+        });
+      });
+    });
+
+    // Segmented controls & switches
+    document.querySelectorAll("[data-seg]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.querySelectorAll("[data-seg]").forEach((s) => s.classList.remove("is-active"));
+        btn.classList.add("is-active");
+      });
+    });
+
+    const demoSwitch = document.getElementById("demo-switch");
+    demoSwitch.addEventListener("click", () => {
+      const next = demoSwitch.getAttribute("aria-checked") === "true" ? "false" : "true";
+      demoSwitch.setAttribute("aria-checked", next);
+    });
+
+    // Modal, Sheet & Alert Dialog
+    const modal = document.getElementById("demo-modal");
+    const sheet = document.getElementById("demo-sheet");
+    const alertDialog = document.getElementById("demo-alert-dialog");
+    const closeAllOverlays = () => {
+      modal.classList.add("hidden");
+      sheet.classList.add("hidden");
+      alertDialog.classList.add("hidden");
+    };
+    document.getElementById("open-modal-btn").addEventListener("click", () => modal.classList.remove("hidden"));
+    document.getElementById("close-modal-btn").addEventListener("click", closeAllOverlays);
+    document.getElementById("cancel-modal-btn").addEventListener("click", closeAllOverlays);
+    document.getElementById("confirm-modal-btn").addEventListener("click", () => {
+      closeAllOverlays();
+      showToast("Aksi modal dikonfirmasi");
+    });
+    document.getElementById("open-sheet-btn").addEventListener("click", () => sheet.classList.remove("hidden"));
+    document.getElementById("close-sheet-btn").addEventListener("click", closeAllOverlays);
+    document.getElementById("cancel-sheet-btn").addEventListener("click", closeAllOverlays);
+    document.getElementById("open-alert-dialog-btn").addEventListener("click", () => alertDialog.classList.remove("hidden"));
+    document.getElementById("cancel-alert-btn").addEventListener("click", closeAllOverlays);
+    document.getElementById("confirm-alert-btn").addEventListener("click", () => {
+      closeAllOverlays();
+      showToast("Item dihapus (simulasi Alert Dialog)");
+    });
+    [modal, sheet, alertDialog].forEach((el) => {
+      el.addEventListener("click", (e) => { if (e.target === el) closeAllOverlays(); });
+    });
+
+    // Toggle Group, Sidebar Nav, Pagination, Slider, OTP, Accordion, Calendar, Menus, Command
+    document.querySelectorAll("[data-toggle-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("aria-pressed") === "true" ? "false" : "true";
+        btn.setAttribute("aria-pressed", next);
+      });
+    });
+
+    document.querySelectorAll("[data-nav-demo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.querySelectorAll("[data-nav-demo]").forEach((i) => i.classList.remove("is-active"));
+        btn.classList.add("is-active");
+      });
+    });
+
+    document.querySelectorAll("[data-page-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.querySelectorAll("[data-page-btn]").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+      });
+    });
+
+    const demoSlider = document.getElementById("demo-slider");
+    const sliderVal = document.getElementById("slider-val");
+    demoSlider.addEventListener("input", () => {
+      sliderVal.textContent = `${demoSlider.value} karakter`;
+    });
+
+    const otpInputs = document.querySelectorAll("#demo-otp .ds-otp-input");
+    otpInputs.forEach((input, idx) => {
+      input.addEventListener("input", () => {
+        if (input.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && idx > 0) otpInputs[idx - 1].focus();
+      });
+    });
+
+    document.querySelectorAll("#demo-accordion .ds-accordion-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        trigger.parentElement.classList.toggle("is-open");
+      });
+    });
+
+    document.querySelectorAll("[data-cal-day]").forEach((day) => {
+      day.addEventListener("click", () => {
+        document.querySelectorAll("[data-cal-day]").forEach((d) => d.classList.remove("is-selected", "is-range"));
+        day.classList.add("is-selected");
+        document.getElementById("cal-readout").textContent = `Tgl ${day.textContent}`;
+      });
+    });
+
+    const dropdownMenu = document.getElementById("demo-dropdown");
+    const popoverBox = document.getElementById("demo-popover");
+    function closeMenus() {
+      dropdownMenu.classList.add("hidden");
+      popoverBox.classList.add("hidden");
+    }
+    document.getElementById("dropdown-trigger").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = dropdownMenu.classList.contains("hidden");
+      closeMenus();
+      if (willOpen) dropdownMenu.classList.remove("hidden");
+    });
+    document.getElementById("popover-trigger").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = popoverBox.classList.contains("hidden");
+      closeMenus();
+      if (willOpen) popoverBox.classList.remove("hidden");
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".ds-popover-wrap")) closeMenus();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeAllOverlays(); closeMenus(); }
+    });
+
+    document.getElementById("cmd-filter-input").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("[data-cmd-item]").forEach((item) => {
+        const hay = (item.dataset.cmdItem + " " + item.textContent).toLowerCase();
+        item.classList.toggle("hidden", q && !hay.includes(q));
+      });
+    });
+
+    // Toast
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("ds-toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    document.getElementById("copy-theme-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(snippetEl.textContent);
+        showToast("Snippet CSS brand aktif disalin");
+      } catch {
+        showToast("Salin manual dari bagian Token & Integrasi");
+      }
+    });
+
+    updateTokenReadout();
+  </script>
+</body>
+</html>
